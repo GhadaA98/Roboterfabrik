@@ -37,14 +37,13 @@ referenzierten Klassen für die Ausnahmen
 
 	@Override
 	public void triggerPowerSwitch() {
-		// TODO Auto-generated method stub
+		super.state ^= true;
 		
 	}
 
 	@Override
 	public boolean isPowerOn() {
-		// TODO Auto-generated method stub
-		return false;
+		return super.state == true;
 	}
 
 	@Override
