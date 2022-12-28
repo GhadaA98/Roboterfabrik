@@ -17,7 +17,7 @@ Hilfe eines Streams und Lambda-Ausdrücken erfolgen.
 Die Seriennummern der R2D2-
 Modelle bewegen sich im Bereich von 0–9999
 	 */
-public class R2D2 extends StartwarsRobot implements Robot,Comparable{
+public class R2D2 extends StartwarsRobot implements Robot{
 
 	@Override
 	public int getId() {
