@@ -10,7 +10,7 @@ public class StarWarsRobot {
 	private int id;
 	private boolean state = false;
 	private RobotType type;
-   
+	C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
 	// Enum Modell
 	protected StarWarsRobot(RobotFactory prototype) {
 		
@@ -28,8 +28,9 @@ public class StarWarsRobot {
 		private int id;
 		private RobotType type;
 
-		public RobotFactory(String name) {
+		public RobotFactory(String name,RobotType type) {
 			this.name = name;
+			this.type = type;
 		}
 		
 		public RobotFactory identity(RobotType type) {
@@ -43,10 +44,14 @@ public class StarWarsRobot {
 			}
 		}
 		
+		public RobotFactory setType(String type) {
+			RobotType robotType = RobotType.valueOf(type);
+		}
+		
 		public StarWarsRobot makeRobot() {
 			StarWarsRobot newRobot = new StarWarsRobot(this);
-			robots.
-			
+			return newRobot;
+		
 		}
 		
 
