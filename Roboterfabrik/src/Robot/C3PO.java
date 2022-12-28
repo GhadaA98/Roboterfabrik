@@ -67,7 +67,7 @@ public class C3PO extends StarWarsRobot implements Robot {
 		// Insertionsort
 
 		for (int i = 0; i < numbers.length; i++) {
-			for (int j = i; j > 0 && numbers[j - 1] > numbers[j]; j--) {
+			for (int j = i; j > 0 && numbers[j - 1] < numbers[j]; j--) {
 				int temp = numbers[j - 1];
 				numbers[j - 1] = numbers[j];
 				numbers[j] = temp;

@@ -6,11 +6,17 @@ public abstract class StarWarsRobot {
 	protected boolean state = false;
 
 	// Enum Modell
-	private StarWarsRobot(String name, int id) {
+	protected StarWarsRobot(String name, int id) {
 		this.name = name;
 		this.id = id;
 	}
-
+	public String testFunc(String[] a)
+	{
+		
+		 
+		
+	}
+	
 public static class RobotFactory
 {
 	
