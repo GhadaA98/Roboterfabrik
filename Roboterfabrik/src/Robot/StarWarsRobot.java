@@ -1,13 +1,14 @@
 package Robot;
 
 import java.util.Arrays;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
 public abstract class StarWarsRobot {
-	private TreMap<RobotType,StarWarsRobot> robots = new TreeMap<>();
-	protected String name;
-	protected int id;
-	protected boolean state = false;
+	private TreeMap<RobotType,StarWarsRobot> robots = new TreeMap<RobotType,StarWarsRobot>();
+	private String name;
+	private int id;
+	private boolean state = false;
 
 	// Enum Modell
 	protected StarWarsRobot(String name, int id) {
@@ -24,6 +25,7 @@ public abstract class StarWarsRobot {
 	
 	public static class RobotFactory
 	{
+		
 	
 	
 	}
