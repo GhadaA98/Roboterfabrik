@@ -34,8 +34,11 @@ abstract class StarWarsRobot {
 		private int id;
 		private RobotType type;
 		//No Magic Numbers
-		private final int SERIAL_UPPERLIMIT = 10000;
-
+		private final int R2D2_UPPERLIMIT = 10000;
+		private final int R2D2_LOWERLIMIT = 0;
+		private final int C3PO_UPPERLIMIT = 200000;
+		private final int C3PO_LOWERLIMIT = 10000;
+		
 		public RobotFactory(String name,RobotType type) {
 			this.name = name;
 			this.type = type;
@@ -43,20 +46,31 @@ abstract class StarWarsRobot {
 		
 		public RobotFactory identity(RobotType type) {
 			if(type == RobotType.R2D2) {
-				int serialNumber  = (int) (Math.random() * SERIAL_UPPERLIMIT) + 0;
+				int serialNumber  = (int) (Math.random() * R2D2_UPPERLIMIT) + R2D2_LOWERLIMIT;
 				for(StarWarsRobot x : robots.values())
 				{
 					//If number Already exists
 					if(serialNumber == x.getId())
 					{
-						serialNumber  = (int) (Math.random() * 10000) + 0;
-						break;
+						//We return null and loop it somewhere else!
+						return null;
 					}
 				}
 				 
-			}else{
-				
 			}
+			else{
+				int serialNumber  = (int) (Math.random() * C3PO_UPPERLIMIT) + C3PO_LOWERLIMIT;
+				for(StarWarsRobot x : robots.values())
+				{
+					//If number Already exists
+					if(serialNumber == x.getId())
+					{
+						//We return null and loop it somewhere else!
+						return null;
+					}
+				}
+			}
+			return null;
 		}
 		
 		/*public RobotFactory setType(String type) {
