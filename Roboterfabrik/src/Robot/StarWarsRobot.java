@@ -35,7 +35,6 @@ abstract class StarWarsRobot {
 		
 		public RobotFactory identity(RobotType type) {
 			if(type == RobotType.R2D2) {
-				
 				int SerialNumber  = (int) (Math.random() * 10000) + 0;
 				
 				
