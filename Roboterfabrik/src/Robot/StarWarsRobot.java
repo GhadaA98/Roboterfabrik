@@ -9,11 +9,11 @@ public abstract class StarWarsRobot {
 	private String name;
 	private int id;
 	private boolean state = false;
+	private RobotType type;
 
 	// Enum Modell
-	protected StarWarsRobot(String name, int id) {
-		this.name = name;
-		this.id = id;
+	protected StarWarsRobot(Robotfactory prototype) {
+		
 	}
 	
 	private String combine(String[] input) {
@@ -25,6 +25,7 @@ public abstract class StarWarsRobot {
 	
 	public static class RobotFactory
 	{
+		
 		
 	
 	
