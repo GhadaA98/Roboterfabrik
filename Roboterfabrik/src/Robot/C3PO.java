@@ -3,7 +3,7 @@ package Robot;
 import Domain.Robot;
 import Infrastructure.RobotException;
 
-public class C3PO extends StarWarsRobot implements Robot {
+public class C3PO extends StartwarsRobot implements Robot,Comparable {
 	public C3PO(String name, int id) {
 		super(name, id);
 	}
@@ -37,13 +37,14 @@ referenzierten Klassen für die Ausnahmen
 
 	@Override
 	public void triggerPowerSwitch() {
-		super.state ^= true;
+		// TODO Auto-generated method stub
 		
 	}
 
 	@Override
 	public boolean isPowerOn() {
-		return super.state == true;
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 	@Override
@@ -60,13 +61,16 @@ referenzierten Klassen für die Ausnahmen
 
 	@Override
 	public int[] think(int[] zahlen) throws RobotException {
-
-		
-		
+		// TODO Auto-generated method stub
 		return null;
 	}
 
-
+	
+	@Override
+	public int compareTo(Object o) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 
 
 	
