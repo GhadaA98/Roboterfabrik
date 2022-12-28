@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 public abstract class StarWarsRobot {
+	private TreMap<RobotType,StarWarsRobot> robots = new TreeMap<>();
 	protected String name;
 	protected int id;
 	protected boolean state = false;
@@ -13,18 +14,19 @@ public abstract class StarWarsRobot {
 		this.name = name;
 		this.id = id;
 	}
-	public String combine(String[] a) {
+	
+	private String combine(String[] input) {
 
-		String test = Arrays.stream(a).reduce("", (f, n) -> f + n);
+		String test = Arrays.stream(input).reduce("", (f, n) -> f + n);
 		return test;
 
 	}
 	
-public static class RobotFactory
-{
+	public static class RobotFactory
+	{
 	
 	
-}
+	}
  
 
 }
