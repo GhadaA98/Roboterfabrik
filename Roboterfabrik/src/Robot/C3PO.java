@@ -3,7 +3,7 @@ package Robot;
 import Domain.Robot;
 import Infrastructure.RobotException;
 
-public class C3PO implements Robot {
+public class C3PO extends StartwarsRobot implements Robot {
 	/*
 sortiert C3PO Arrays stets absteigend und wandelt deren Inhalt in einen
 String mit

@@ -4,7 +4,7 @@ package Robot;
 import Domain.Robot;
 import Infrastructure.RobotException;
 
-public class Nexus6 implements Robot{
+public class Nexus6 extends StartwarsRobot implements Robot{
 	
 	// Static variable single_instance of type Singleton
     private static Nexus6 single_instance = null;
