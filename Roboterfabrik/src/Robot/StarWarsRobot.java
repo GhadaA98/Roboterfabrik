@@ -10,10 +10,13 @@ public class StarWarsRobot {
 	private int id;
 	private boolean state;
 	private RobotType type;
-
+   
 	// Enum Modell
 	private StarWarsRobot(RobotFactory prototype) {
-		
+		this.name = prototype.name;
+		this.id = prototype.id;
+		this.state = prototype.state;
+		this.type = prototype.type;
 	}
 
 	private String combine(String[] input) {
