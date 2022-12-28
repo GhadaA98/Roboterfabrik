@@ -10,7 +10,7 @@ abstract class StarWarsRobot {
 	private int id;
 	private boolean state = false;
 	private RobotType type;
-	C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
+	//C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
 	// Enum Modell
 	private StarWarsRobot() {
 		
@@ -44,9 +44,10 @@ abstract class StarWarsRobot {
 			}
 		}
 		
-		public RobotFactory setType(String type) {
+		/*public RobotFactory setType(String type) {
 			RobotType robotType = RobotType.valueOf(type);
-		}
+			 
+		}*/
 		
 		public StarWarsRobot makeRobot() {
 			StarWarsRobot newRobot = new StarWarsRobot(this);
