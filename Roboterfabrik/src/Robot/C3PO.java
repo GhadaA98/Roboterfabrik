@@ -60,7 +60,9 @@ referenzierten Klassen für die Ausnahmen
 
 	@Override
 	public int[] think(int[] zahlen) throws RobotException {
-		// TODO Auto-generated method stub
+
+		
+		
 		return null;
 	}
 
