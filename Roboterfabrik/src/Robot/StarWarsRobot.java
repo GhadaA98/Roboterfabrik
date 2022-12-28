@@ -7,7 +7,7 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
- class StarWarsRobot {
+public class StarWarsRobot {
 	protected static TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
 	protected int id;
 	protected boolean state = false;
