@@ -12,7 +12,7 @@ public class StarWarsRobot {
 	private RobotType type;
    
 	// Enum Modell
-	private StarWarsRobot(RobotFactory prototype) {
+	protected StarWarsRobot(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.id = prototype.id;
 		this.state = prototype.state;
