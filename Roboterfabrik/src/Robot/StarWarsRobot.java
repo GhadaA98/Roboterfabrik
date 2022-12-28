@@ -1,60 +1,89 @@
 package Robot;
 
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-abstract class StarWarsRobot {
-	private static TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
-	private String name;
-	private int id;
-	private boolean state = false;
-	private RobotType type;
-	C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
+ class StarWarsRobot {
+	protected static TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
+	protected int id;
+	protected boolean state = false;
+	protected RobotType type;
+	//C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
 	// Enum Modell
-	private StarWarsRobot() {
+		public int getId()
+	{
+		return id;
+	}
+	protected StarWarsRobot() {
 		
 	}
 
-	private String combine(String[] input) {
+	private String combine(List<String> input) {
 
-		String test = Arrays.stream(input).reduce("", (f, n) -> f + n);
+		String test = input.stream().reduce("", (f, n) -> f + n);
 		return test;
+		
 
 	}
 
 	public static class RobotFactory {
-		private String name;
-		private int id;
-		private RobotType type;
-
-		public RobotFactory(String name,RobotType type) {
-			this.name = name;
-			this.type = type;
-		}
+		protected final String name;
+		protected RobotType type;
+		protected int id;
 		
-		public RobotFactory identity(RobotType type) {
-			if(type == RobotType.R2D2) {
-				
-				int SerialNumber  = (int) (Math.random() * 10000) + 0;
-				
-				
-			}else{
-				
-			}
+		//No Magic Numbers
+		private final int R2D2_UPPERLIMIT = 10000;
+		private final int R2D2_LOWERLIMIT = 0;
+		private final int C3PO_UPPERLIMIT = 200000;
+		private final int C3PO_LOWERLIMIT = 10000;
+		
+		
+		public RobotFactory(String name) {
+			this.name = name;
+			
 		}
 		
 		public RobotFactory setType(String type) {
 			RobotType robotType = RobotType.valueOf(type);
+			this.type = robotType;
+			return this;
+		}
+		
+		public RobotFactory identity(RobotType type) {
+			int serialNumber;
+			if(type == RobotType.R2D2) 
+				 serialNumber = (int) (Math.random() * R2D2_UPPERLIMIT) + R2D2_LOWERLIMIT;
+			
+			
+			
+			
+			return null;
 		}
 		
 		public StarWarsRobot makeRobot() {
-			StarWarsRobot newRobot = new StarWarsRobot(this);
-			return newRobot;
+			if(type == RobotType.C3PO)
+				return new C3PO(this);
+			else
+				return new R2D2(this);
 		
 		}
 		
 
 	}
-
+	
+	protected Enum getRobotType() {
+		return this.type;
+	}
+	
+	protected Collection<StarWarsRobot> getC3PO(){
+		return robots.values().stream().filter(robot -> robot.getRobotType() == RobotType.C3PO ).collect(Collectors.toList());
+	}
+	protected Collection<StarWarsRobot> getR2D2(){
+		return robots.values().stream().filter(
+			robot -> RobotType.R2D2 == robot.getRobotType()).collect(Collectors.toList());
+	}
 }

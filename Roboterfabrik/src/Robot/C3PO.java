@@ -10,6 +10,7 @@ public class C3PO extends StarWarsRobot implements Robot {
 	protected C3PO(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.type = prototype.type;
+		
 	}
 
 	/*
