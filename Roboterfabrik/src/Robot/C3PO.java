@@ -4,8 +4,12 @@ import Domain.Robot;
 import Infrastructure.RobotException;
 
 public class C3PO extends StarWarsRobot implements Robot {
-	private C3PO(RobotFactory prototype) {
-		super(prototype);
+	
+	protected final String name;
+	
+	protected C3PO(RobotFactory prototype) {
+		this.name = prototype.name;
+		this.type = prototype.type;
 	}
 
 	/*
@@ -28,7 +32,7 @@ public class C3PO extends StarWarsRobot implements Robot {
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
-		return super.name;
+		return this.name;
 	}
 
 	@Override
