@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
-public class StarWarsRobot {
+abstract class StarWarsRobot {
 	private static TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
 	private String name;
 	private int id;
@@ -12,7 +12,7 @@ public class StarWarsRobot {
 	private RobotType type;
 	C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
 	// Enum Modell
-	protected StarWarsRobot(RobotFactory prototype) {
+	private StarWarsRobot() {
 		
 	}
 
