@@ -4,32 +4,43 @@ import java.util.Arrays;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
-public abstract class StarWarsRobot {
-	private TreeMap<RobotType,StarWarsRobot> robots = new TreeMap<RobotType,StarWarsRobot>();
+public class StarWarsRobot {
+	private TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
 	private String name;
 	private int id;
-	private boolean state = false;
+	private boolean state;
 	private RobotType type;
 
 	// Enum Modell
-	protected StarWarsRobot(Robotfactory prototype) {
+	private StarWarsRobot(RobotFactory prototype) {
 		
 	}
-	
+
 	private String combine(String[] input) {
 
 		String test = Arrays.stream(input).reduce("", (f, n) -> f + n);
 		return test;
 
 	}
-	
-	public static class RobotFactory
-	{
+
+	public static class RobotFactory {
+		private String name;
+		private int id;
+		private boolean state;
+		private RobotType type;
+
+		public RobotFactory(String name, int id, boolean state, RobotType type) {
+			this.name = name;
+			this.id = id;
+			this.state = state;
+			this.type = type;
+		}
 		
+		public StarWarsRobot makeRobot() {
+			return new StarWarsRobot(this);
+		}
 		
-	
-	
+
 	}
- 
 
 }
