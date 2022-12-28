@@ -5,18 +5,15 @@ import java.util.TreeMap;
 import java.util.stream.Stream;
 
 public class StarWarsRobot {
-	private TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
+	private static TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
 	private String name;
 	private int id;
-	private boolean state;
+	private boolean state = false;
 	private RobotType type;
    
 	// Enum Modell
 	protected StarWarsRobot(RobotFactory prototype) {
-		this.name = prototype.name;
-		this.id = prototype.id;
-		this.state = prototype.state;
-		this.type = prototype.type;
+		
 	}
 
 	private String combine(String[] input) {
@@ -29,18 +26,27 @@ public class StarWarsRobot {
 	public static class RobotFactory {
 		private String name;
 		private int id;
-		private boolean state;
 		private RobotType type;
 
-		public RobotFactory(String name, int id, boolean state, RobotType type) {
+		public RobotFactory(String name) {
 			this.name = name;
-			this.id = id;
-			this.state = state;
-			this.type = type;
+		}
+		
+		public RobotFactory identity(RobotType type) {
+			if(type == RobotType.R2D2) {
+				
+				int SerialNumber  = (int) (Math.random() * 10000) + 0;
+				
+				
+			}else{
+				
+			}
 		}
 		
 		public StarWarsRobot makeRobot() {
-			return new StarWarsRobot(this);
+			StarWarsRobot newRobot = new StarWarsRobot(this);
+			robots.
+			
 		}
 		
 
