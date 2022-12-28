@@ -9,20 +9,16 @@ public class C3PO extends StarWarsRobot implements Robot {
 	}
 
 	/*
-sortiert C3PO Arrays stets absteigend und wandelt deren Inhalt in einen
-String mit
-Semikolon als Trennzeichen um (z.B. 6; 5; 4; 3; 2; 1). 
-,C3PO InsertionSort
-Die Zusammenstellung des Strings 
-für die Rückgabe soll in einer privaten
-Methode der RoboterBasisklasse mit Hilfe 
-eines Streams und Lambda-Ausdrücken erfolgen.
+	 * sortiert C3PO Arrays stets absteigend und wandelt deren Inhalt in einen
+	 * String mit Semikolon als Trennzeichen um (z.B. 6; 5; 4; 3; 2; 1). ,C3PO
+	 * InsertionSort Die Zusammenstellung des Strings für die Rückgabe soll in einer
+	 * privaten Methode der RoboterBasisklasse mit Hilfe eines Streams und
+	 * Lambda-Ausdrücken erfolgen.
 	 */
-/*
-die der C3PO-Modelle von 10000–19999.
-Schreiben Sie ferner die in den Interfaces 
-referenzierten Klassen für die Ausnahmen
- */
+	/*
+	 * die der C3PO-Modelle von 10000–19999. Schreiben Sie ferner die in den
+	 * Interfaces referenzierten Klassen für die Ausnahmen
+	 */
 	@Override
 	public int getId() {
 		// TODO Auto-generated method stub
@@ -30,16 +26,16 @@ referenzierten Klassen für die Ausnahmen
 	}
 
 	@Override
-	public String getName() { 
+	public String getName() {
 		// TODO Auto-generated method stub
-		return super.name; 
+		return super.name;
 	}
 
 	@Override
 	public void triggerPowerSwitch() {
 		super.state ^= true;
 	}
- 
+
 	@Override
 	public boolean isPowerOn() {
 		return super.state == true;
@@ -51,22 +47,36 @@ referenzierten Klassen für die Ausnahmen
 		return null;
 	}
 
-	@Override 
-	public String speak(int[] zahlen) throws RobotException {
-		// TODO Auto-generated method stub
-		return null;
+	@Override
+	public String speak(int[] numbers) throws RobotException {
+		StringBuilder sb = new StringBuilder();
+
+		for (int i = 0; i < numbers.length; i++) {
+			if (i == numbers.length - 1) {
+				sb.append(numbers[i]);
+			} else {
+				sb.append(numbers[i] + "; ");
+			}
+		}
+
+		return sb.toString();
 	}
 
 	@Override
-	public int[] think(int[] zahlen) throws RobotException {
+	public int[] think(int[] numbers) throws RobotException {
+		// Insertionsort
 
-		
-		
-		return null;
+		for (int i = 0; i < numbers.length; i++) {
+			for (int j = i; j > 0 && numbers[j - 1] > numbers[j]; j--) {
+				int temp = numbers[j - 1];
+				numbers[j - 1] = numbers[j];
+				numbers[j] = temp;
+
+			}
+
+		}
+
+		return numbers;
 	}
 
-
-
-
-	
 }
