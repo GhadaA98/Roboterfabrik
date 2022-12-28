@@ -22,25 +22,23 @@ public class R2D2 extends StarWarsRobot implements Robot{
 	@Override
 	public int getId() {
 		// TODO Auto-generated method stub
-		return 0;
+		return super.id;
 	}
 
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
-		return null;
+		return super.name;
 	}
 
 	@Override
 	public void triggerPowerSwitch() {
-		// TODO Auto-generated method stub
-		
+		super.state ^= true;
 	}
 
 	@Override
 	public boolean isPowerOn() {
-		// TODO Auto-generated method stub
-		return false;
+		return super.state == true;
 	}
 
 	@Override
@@ -50,15 +48,42 @@ public class R2D2 extends StarWarsRobot implements Robot{
 	}
 
 	@Override
-	public String speak(int[] zahlen) throws RobotException {
-		// TODO Auto-generated method stub
-		return null;
+	public String speak(int[] numbers) throws RobotException {
+		StringBuilder sb = new StringBuilder();
+
+		for (int i = 0; i < numbers.length; i++) {
+			if (i == numbers.length - 1) {
+				sb.append(numbers[i]);
+			} else {
+				sb.append(numbers[i] + ",");
+			}
+		}
+
+		return sb.toString();
 	}
 
 	@Override
-	public int[] think(int[] zahlen) throws RobotException {
-		// TODO Auto-generated method stub
-		return null;
+	public int[] think(int[] numbers) throws RobotException {
+		// SelectionSort
+		int min;
+		int pos;
+		for(int i=0; i < numbers.length; i++) {
+			min=numbers[0];
+			pos = 0;
+			for(int j = i; j < numbers.length; j++) {
+				if(numbers[j] < min) {
+					min = numbers[j];
+					pos =j;
+				}
+			}
+			
+			int temp = numbers[i];
+			numbers[i] = numbers[pos];
+			numbers[pos] = temp;
+			
+		}
+
+		return numbers;
 	}
 
 	
