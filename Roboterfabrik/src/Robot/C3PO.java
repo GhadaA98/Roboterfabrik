@@ -55,7 +55,7 @@ public class C3PO extends StarWarsRobot implements Robot {
 			if (i == numbers.length - 1) {
 				sb.append(numbers[i]);
 			} else {
-				sb.append(numbers[i] + "; ");
+				sb.append(numbers[i] + ";");
 			}
 		}
 
