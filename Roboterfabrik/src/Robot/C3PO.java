@@ -4,6 +4,10 @@ import Domain.Robot;
 import Infrastructure.RobotException;
 
 public class C3PO extends StartwarsRobot implements Robot,Comparable {
+	public C3PO(String name, int id) {
+		super(name, id);
+	}
+
 	/*
 sortiert C3PO Arrays stets absteigend und wandelt deren Inhalt in einen
 String mit
@@ -22,13 +26,13 @@ referenzierten Klassen für die Ausnahmen
 	@Override
 	public int getId() {
 		// TODO Auto-generated method stub
-		return 0;
+		return super.id;
 	}
 
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
-		return null;
+		return super.name;
 	}
 
 	@Override
@@ -59,6 +63,12 @@ referenzierten Klassen für die Ausnahmen
 	public int[] think(int[] zahlen) throws RobotException {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public int compareTo(Object o) {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 
 
