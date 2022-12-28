@@ -3,7 +3,7 @@ package Robot;
 import Domain.Robot;
 import Infrastructure.RobotException;
 
-public class C3PO extends StartwarsRobot implements Robot,Comparable {
+public class C3PO extends StartwarsRobot implements Robot {
 	public C3PO(String name, int id) {
 		super(name, id);
 	}
@@ -64,11 +64,7 @@ referenzierten Klassen für die Ausnahmen
 		return null;
 	}
 
-	@Override
-	public int compareTo(Object o) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
+
 
 
 	
