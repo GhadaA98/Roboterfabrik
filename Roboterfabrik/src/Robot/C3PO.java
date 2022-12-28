@@ -30,17 +30,16 @@ referenzierten Klassen für die Ausnahmen
 	}
 
 	@Override
-	public String getName() {
+	public String getName() { 
 		// TODO Auto-generated method stub
-		return super.name;
+		return super.name; 
 	}
 
 	@Override
 	public void triggerPowerSwitch() {
 		super.state ^= true;
-		
 	}
-
+ 
 	@Override
 	public boolean isPowerOn() {
 		return super.state == true;
@@ -52,7 +51,7 @@ referenzierten Klassen für die Ausnahmen
 		return null;
 	}
 
-	@Override
+	@Override 
 	public String speak(int[] zahlen) throws RobotException {
 		// TODO Auto-generated method stub
 		return null;
