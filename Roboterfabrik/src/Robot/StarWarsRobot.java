@@ -10,8 +10,14 @@ abstract class StarWarsRobot {
 	private int id;
 	private boolean state = false;
 	private RobotType type;
+	
+	
 	//C3PO robot = new StarWarsRobot.RobotFactory("test").setType("C3PO").makeRobot();
 	// Enum Modell
+	public int getId()
+	{
+		return id;
+	}
 	private StarWarsRobot() {
 		
 	}
@@ -27,6 +33,8 @@ abstract class StarWarsRobot {
 		private String name;
 		private int id;
 		private RobotType type;
+		//No Magic Numbers
+		private final int SERIAL_UPPERLIMIT = 10000;
 
 		public RobotFactory(String name,RobotType type) {
 			this.name = name;
@@ -35,8 +43,16 @@ abstract class StarWarsRobot {
 		
 		public RobotFactory identity(RobotType type) {
 			if(type == RobotType.R2D2) {
-				int SerialNumber  = (int) (Math.random() * 10000) + 0;
-				
+				int serialNumber  = (int) (Math.random() * SERIAL_UPPERLIMIT) + 0;
+				for(StarWarsRobot x : robots.values())
+				{
+					//If number Already exists
+					if(serialNumber == x.getId())
+					{
+						serialNumber  = (int) (Math.random() * 10000) + 0;
+						break;
+					}
+				}
 				 
 			}else{
 				
