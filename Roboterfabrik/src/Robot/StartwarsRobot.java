@@ -1,5 +1,5 @@
 package Robot;
 
-public class StartwarsRobot {
+public abstract class StartwarsRobot {
 
 }
