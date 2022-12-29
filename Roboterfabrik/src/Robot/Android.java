@@ -8,8 +8,8 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class StarWarsRobot {
-	protected static TreeMap<RobotType, StarWarsRobot> robots = new TreeMap<RobotType, StarWarsRobot>();
+public class Android {
+	protected static TreeMap<RobotType, Android> robots = new TreeMap<RobotType, Android>();
 	protected int id;
 	protected boolean state = false;
 	protected RobotType type;
@@ -21,7 +21,7 @@ public class StarWarsRobot {
 		return id;
 	}
 
-	protected StarWarsRobot() {
+	protected Android() {
 
 	}
 
@@ -59,9 +59,9 @@ public class StarWarsRobot {
 			if (type == RobotType.R2D2) {
 				Random rnd = new Random();
 				int serialNumber = (int) (Math.random() * R2D2_UPPERLIMIT) + R2D2_LOWERLIMIT;
-				Collection<StarWarsRobot> r2d2 = StarWarsRobot.getR2D2();
+				Collection<Android> r2d2 = Android.getR2D2();
 				int random = R2D2_LOWERLIMIT + rnd.nextInt(R2D2_UPPERLIMIT - R2D2_LOWERLIMIT + 1 - r2d2.size());
-				for (StarWarsRobot x : r2d2) {
+				for (Android x : r2d2) {
 					int ex = x.getId();
 					if (random < ex) {
 						break;
@@ -72,9 +72,9 @@ public class StarWarsRobot {
 			} else {
 				Random rnd = new Random();
 				int serialNumber = (int) (Math.random() * C3PO_UPPERLIMIT) + C3PO_LOWERLIMIT;
-				Collection<StarWarsRobot> c3pO = StarWarsRobot.getC3PO();
+				Collection<Android> c3pO = Android.getC3PO();
 				int random = C3PO_LOWERLIMIT + rnd.nextInt(C3PO_UPPERLIMIT - C3PO_LOWERLIMIT + 1 - c3pO.size());
-				for (StarWarsRobot x : c3pO) {
+				for (Android x : c3pO) {
 					int ex = x.getId();
 					if (random < ex) {
 						break;
@@ -87,7 +87,7 @@ public class StarWarsRobot {
 			return null;
 		}
 
-		public StarWarsRobot makeRobot() {
+		public Android makeRobot() {
 			if (type == RobotType.C3PO)
 				return new C3PO(this);
 			else
@@ -101,12 +101,12 @@ public class StarWarsRobot {
 		return this.type;
 	}
 
-	protected static Collection<StarWarsRobot> getC3PO() {
+	protected static Collection<Android> getC3PO() {
 		return robots.values().stream().filter(robot -> robot.getRobotType() == RobotType.C3PO)
 				.collect(Collectors.toList());
 	}
 
-	protected static Collection<StarWarsRobot> getR2D2() {
+	protected static Collection<Android> getR2D2() {
 		return robots.values().stream().filter(robot -> RobotType.R2D2 == robot.getRobotType())
 				.collect(Collectors.toList());
 	}

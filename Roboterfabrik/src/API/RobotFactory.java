@@ -1,14 +1,14 @@
 package API;
 
 import Robot.RobotType;
-import Robot.StarWarsRobot;
+import Robot.Android;
 
 public class RobotFactory {
 	
 	public void addRobot(String robotName, String robotType)
 	{
 		
-		StarWarsRobot swb = new StarWarsRobot.RobotFactory(robotName)
+		Android swb = new Android.RobotFactory(robotName)
 				.setType(robotType).makeRobot();	
 	}
 	

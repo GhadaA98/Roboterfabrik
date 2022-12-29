@@ -2,7 +2,7 @@ package Robot;
 
 import Domain.Robot;
 import Infrastructure.RobotException;
-import Robot.StarWarsRobot.RobotFactory;
+import Robot.Android.RobotFactory;
 /*
 Während R2D2 Arrays immer aufsteigend sortiert und
 bei der Umwandlung in ein Array
@@ -18,7 +18,7 @@ Hilfe eines Streams und Lambda-Ausdrücken erfolgen.
 Die Seriennummern der R2D2-
 Modelle bewegen sich im Bereich von 0–9999
 	 */
-public class R2D2 extends StarWarsRobot implements Robot{
+public class R2D2 extends Android implements Robot{
 protected final String name;
 	
 	

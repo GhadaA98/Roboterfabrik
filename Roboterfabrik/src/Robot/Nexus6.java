@@ -3,9 +3,9 @@ package Robot;
 
 import Domain.Robot;
 import Infrastructure.RobotException;
-import Robot.StarWarsRobot.RobotFactory;
+import Robot.Android.RobotFactory;
 
-public class Nexus6 extends StarWarsRobot implements Robot{
+public class Nexus6 extends Android implements Robot{
 	protected final String name;
 
 	// Static variable single_instance of type Singleton

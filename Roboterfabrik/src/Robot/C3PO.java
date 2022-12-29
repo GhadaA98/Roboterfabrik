@@ -3,7 +3,7 @@ package Robot;
 import Domain.Robot;
 import Infrastructure.RobotException;
 
-public class C3PO extends StarWarsRobot implements Robot {
+public class C3PO extends Android implements Robot {
 	
 	protected final String name;
 	
