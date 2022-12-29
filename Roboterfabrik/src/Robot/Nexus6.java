@@ -62,17 +62,17 @@ public class Nexus6 extends StarWarsRobot implements Robot{
 	}
 
 	@Override
-	public String speak(int[] zahlen)  {
+	public String speak(int[] zahlen) throws RobotException  {
 		//RobotException
 		throw new RobotException("Illegal state");
-		return null;
+		
 	}
 
 	@Override
-	public int[] think(int[] zahlen) {
+	public int[] think(int[] zahlen) throws RobotException {
 		//RobotException
 		throw new RobotException("Illegal state");
-		return null;
+		
 	}
 }
 
