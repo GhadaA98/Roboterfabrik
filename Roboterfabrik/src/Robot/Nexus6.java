@@ -3,6 +3,7 @@ package Robot;
 
 import Domain.Robot;
 import Infrastructure.RobotException;
+import Robot.StarWarsRobot.RobotFactory;
 
 public class Nexus6 extends StarWarsRobot implements Robot{
 	protected final String name;
@@ -16,10 +17,10 @@ public class Nexus6 extends StarWarsRobot implements Robot{
     // Constructor of this class
     // Here private constructor is used to
     // restricted to this class itself
-    private Nexus6()
-    {
-        s = "Hello I am a string part of Singleton class";
-    }
+    protected Nexus6(RobotFactory prototype) {
+		this.name = prototype.name;
+		this.type = prototype.type;
+	}
   
     // Method
     // Static method to create instance of Singleton class
@@ -27,7 +28,7 @@ public class Nexus6 extends StarWarsRobot implements Robot{
     {
         // To ensure only one instance is created
         if (single_instance == null) {
-            single_instance = new Nexus6();
+            single_instance = new Nexus6(null);
         }
         return single_instance;
     }
@@ -64,8 +65,10 @@ public class Nexus6 extends StarWarsRobot implements Robot{
 	@Override
 	public String speak(int[] zahlen) throws RobotException  {
 		//RobotException
-		throw new RobotException("Illegal state");
 		
+		Exception x =  new RobotException("Illegal state");
+		RobotException.setLastException(x);
+		throw new RobotException(x);
 	}
 
 	@Override
