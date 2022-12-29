@@ -2,6 +2,7 @@ package Robot;
 
 import Domain.Robot;
 import Infrastructure.RobotException;
+import Robot.StarWarsRobot.RobotFactory;
 /*
 Während R2D2 Arrays immer aufsteigend sortiert und
 bei der Umwandlung in ein Array
@@ -18,9 +19,12 @@ Die Seriennummern der R2D2-
 Modelle bewegen sich im Bereich von 0–9999
 	 */
 public class R2D2 extends StarWarsRobot implements Robot{
+protected final String name;
+	
 	
 	protected R2D2(RobotFactory prototype) {
-		
+		this.name = prototype.name;
+		this.type = prototype.type;
 	}
 
 	@Override
@@ -32,7 +36,7 @@ public class R2D2 extends StarWarsRobot implements Robot{
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
-		return super.name;
+		return this.name;
 	}
 
 	@Override

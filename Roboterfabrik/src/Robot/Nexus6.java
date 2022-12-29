@@ -5,7 +5,8 @@ import Domain.Robot;
 import Infrastructure.RobotException;
 
 public class Nexus6 extends StarWarsRobot implements Robot{
-	
+	protected final String name;
+
 	// Static variable single_instance of type Singleton
     private static Nexus6 single_instance = null;
   
@@ -34,26 +35,25 @@ public class Nexus6 extends StarWarsRobot implements Robot{
 	@Override
 	public int getId() {
 		// TODO Auto-generated method stub
-		return 0;
+		return super.id;
 	}
 
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
-		return null;
+		return this.name;
 	}
 
 	@Override
 	public void triggerPowerSwitch() {
-		// TODO Auto-generated method stub
-		
+		super.state ^= true;
 	}
 
 	@Override
 	public boolean isPowerOn() {
-		// TODO Auto-generated method stub
-		return false;
+		return super.state == true;
 	}
+
 
 	@Override
 	public RobotException getLastException() {
