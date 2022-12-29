@@ -6,8 +6,8 @@ public class RobotException extends Exception{
 	//R2D2 0–9999, die der C3PO-Modelle von 10000–19999.
 	
 	
-	public RobotException()
-	{
-		
-	}
+
+	 public RobotException(String message) {
+	        super(message);
+	    }
 }
