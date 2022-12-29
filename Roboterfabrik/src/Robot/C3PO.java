@@ -55,8 +55,15 @@ public class C3PO extends Android implements Robot {
 	@Override
 	public String speak(int[] numbers) throws RobotException {
 		StringBuilder sb = new StringBuilder();
-
+		
 		for (int i = 0; i < numbers.length; i++) {
+			//Throw Exception
+			if(numbers[i] == 42)
+			{
+				Exception x =  new RobotException("Magic number Value");
+				RobotException.setLastException(x);
+				throw new RobotException(x);
+			}
 			if (i == numbers.length - 1) {
 				sb.append(numbers[i]);
 			} else {
@@ -72,6 +79,14 @@ public class C3PO extends Android implements Robot {
 		// Insertionsort
 
 		for (int i = 0; i < numbers.length; i++) {
+				//Throw Exception
+				if(numbers[i] == 42)
+				{
+					Exception x =  new RobotException("Magic number Value");
+					RobotException.setLastException(x);
+					throw new RobotException(x);
+				}
+		
 			for (int j = i; j > 0 && numbers[j - 1] < numbers[j]; j--) {
 				int temp = numbers[j - 1];
 				numbers[j - 1] = numbers[j];

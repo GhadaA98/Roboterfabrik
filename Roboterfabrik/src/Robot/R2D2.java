@@ -60,6 +60,13 @@ protected final String name;
 		StringBuilder sb = new StringBuilder();
 
 		for (int i = 0; i < numbers.length; i++) {
+			//Throw Exception
+			if(numbers[i] == 42)
+			{
+				Exception x =  new RobotException("Magic number Value");
+				RobotException.setLastException(x);
+				throw new RobotException(x);
+			}
 			if (i == numbers.length - 1) {
 				sb.append(numbers[i]);
 			} else {
@@ -76,6 +83,13 @@ protected final String name;
 		int min;
 		int pos;
 		for(int i=0; i < numbers.length; i++) {
+			//Throw Exception
+			if(numbers[i] == 42)
+			{
+				Exception x =  new RobotException("Magic number Value");
+				RobotException.setLastException(x);
+				throw new RobotException(x);
+			}
 			min=numbers[0];
 			pos = 0;
 			for(int j = i; j < numbers.length; j++) {
