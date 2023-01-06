@@ -7,7 +7,6 @@ import Robot.Android.RobotFactory;
 
 public class Nexus6 extends Android implements Robot{
 	protected final String name = "Pris";
-
 	// Static variable single_instance of type Singleton
     private static Nexus6 single_instance = null;
   
@@ -57,8 +56,7 @@ public class Nexus6 extends Android implements Robot{
 
 	@Override
 	public RobotException getLastException() {
-		// TODO Auto-generated method stub
-		return null;
+		return RobotException.lastException();
 	}
 
 	@Override
