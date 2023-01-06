@@ -66,7 +66,7 @@ public class Nexus6 extends Android implements Robot{
 	public String speak(int[] zahlen) throws RobotException  {
 		//RobotException
 		
-		Exception x =  new RobotException("Illegal state");
+		RobotException x =  new RobotException("Illegal state");
 		RobotException.setLastException(x);
 		throw new RobotException(x);
 	}

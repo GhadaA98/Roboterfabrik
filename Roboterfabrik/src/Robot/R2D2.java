@@ -51,8 +51,7 @@ protected final String name;
 
 	@Override
 	public RobotException getLastException() {
-		// TODO Auto-generated method stub
-		return null;
+		return RobotException.lastException();
 	}
 
 	@Override
@@ -63,7 +62,7 @@ protected final String name;
 			//Throw Exception
 			if(numbers[i] == 42)
 			{
-				Exception x =  new RobotException("Magic number Value");
+				RobotException x =  new RobotException("Magic number Value");
 				RobotException.setLastException(x);
 				throw new RobotException(x);
 			}
@@ -86,7 +85,7 @@ protected final String name;
 			//Throw Exception
 			if(numbers[i] == 42)
 			{
-				Exception x =  new RobotException("Magic number Value");
+				RobotException x =  new RobotException("Magic number Value");
 				RobotException.setLastException(x);
 				throw new RobotException(x);
 			}

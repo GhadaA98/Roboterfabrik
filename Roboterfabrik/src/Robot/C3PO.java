@@ -48,8 +48,7 @@ public class C3PO extends Android implements Robot {
 
 	@Override
 	public RobotException getLastException() {
-		// TODO Auto-generated method stub
-		return null;
+		return RobotException.lastException();
 	}
 
 	@Override
@@ -60,7 +59,7 @@ public class C3PO extends Android implements Robot {
 			//Throw Exception
 			if(numbers[i] == 42)
 			{
-				Exception x =  new RobotException("Magic number Value");
+				RobotException x =  new RobotException("Magic number Value");
 				RobotException.setLastException(x);
 				throw new RobotException(x);
 			}
@@ -82,7 +81,7 @@ public class C3PO extends Android implements Robot {
 				//Throw Exception
 				if(numbers[i] == 42)
 				{
-					Exception x =  new RobotException("Magic number Value");
+					RobotException x =  new RobotException("Magic number Value");
 					RobotException.setLastException(x);
 					throw new RobotException(x);
 				}
