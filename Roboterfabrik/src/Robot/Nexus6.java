@@ -6,7 +6,7 @@ import Infrastructure.RobotException;
 import Robot.Android.RobotFactory;
 
 public class Nexus6 extends Android implements Robot{
-	protected final String name;
+	protected final String name = "Pris";
 
 	// Static variable single_instance of type Singleton
     private static Nexus6 single_instance = null;
@@ -17,9 +17,8 @@ public class Nexus6 extends Android implements Robot{
     // Constructor of this class
     // Here private constructor is used to
     // restricted to this class itself
-    protected Nexus6(RobotFactory prototype) {
-		this.name = prototype.name;
-		this.type = prototype.type;
+    protected Nexus6() {
+    	super.id = 19281982;
 	}
   
     // Method
@@ -28,7 +27,7 @@ public class Nexus6 extends Android implements Robot{
     {
         // To ensure only one instance is created
         if (single_instance == null) {
-            single_instance = new Nexus6(null);
+            single_instance = new Nexus6();
         }
         return single_instance;
     }
@@ -47,7 +46,7 @@ public class Nexus6 extends Android implements Robot{
 
 	@Override
 	public void triggerPowerSwitch() {
-		super.state ^= true;
+		
 	}
 
 	@Override
