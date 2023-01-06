@@ -5,13 +5,14 @@ public class RobotException extends Exception{
 	//1. Throw Exception when number is not met with the Limitation rules
 	//R2D2 0–9999, die der C3PO-Modelle von 10000–19999.
 	private static RobotException lastException;
+	
 	public static RobotException lastException()
 	{
 		return lastException;
 	}
-	public static void setLastException(RobotException lastExceptiony)
+	public static void setLastException(Exception lastExceptiony)
 	{
-		lastException = lastExceptiony;
+		lastException = (RobotException) lastExceptiony;
 	}
 	
 	 public RobotException() {
