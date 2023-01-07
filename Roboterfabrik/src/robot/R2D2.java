@@ -28,6 +28,7 @@ public class R2D2 extends Android implements Robot {
 	protected R2D2(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.type = prototype.type;
+		super.id = prototype.id;
 	}
 
 	@Override

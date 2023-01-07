@@ -13,7 +13,7 @@ public class C3PO extends Android implements Robot {
 	protected C3PO(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.type = prototype.type;
-
+		super.id = prototype.id;
 	}
 
 	/*
@@ -29,13 +29,11 @@ public class C3PO extends Android implements Robot {
 	 */
 	@Override
 	public int getId() {
-		// TODO Auto-generated method stub
 		return super.id;
 	}
 
 	@Override
 	public String getName() {
-		// TODO Auto-generated method stub
 		return this.name;
 	}
 

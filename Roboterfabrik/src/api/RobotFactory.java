@@ -3,6 +3,7 @@ package api;
 import java.util.Scanner;
 
 import infrastructure.RobotException;
+import infrastructure.RobotIdOutOfBoundsException;
 import robot.Android;
 
 public class RobotFactory {
@@ -53,7 +54,11 @@ public class RobotFactory {
 		System.out.println("What would you like the type of the robot to be, sir? ");
 		String robotType = sc.nextLine();
 
-		Android swb = new Android.RobotFactory(robotName).setType(robotType).makeRobot();
+		try {
+			Android swb = new Android.RobotFactory(robotName).setType(robotType).makeRobot();
+		} catch (RobotIdOutOfBoundsException e) {
+			System.err.println("Your robot " + e.getRobotName() + " could not be made: " + e.getMessage());
+		}
 	}
 
 }

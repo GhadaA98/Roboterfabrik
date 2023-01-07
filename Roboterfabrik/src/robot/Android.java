@@ -6,8 +6,10 @@ import java.util.Random;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
+import infrastructure.RobotIdOutOfBoundsException;
+
 public class Android {
-	
+
 	protected static TreeMap<RobotType, Android> robots = new TreeMap<RobotType, Android>();
 	protected int id;
 	protected boolean state = false;
@@ -47,43 +49,94 @@ public class Android {
 
 		}
 
-		public RobotFactory setType(String type) {
+		public RobotFactory setType(String type) throws RobotIdOutOfBoundsException {
 			RobotType robotType = RobotType.valueOf(type);
 			this.type = robotType;
+			checkIfRanOutOfIds(robotType);
 			return this;
+		}
+
+		public RobotType getType() {
+			return type;
 		}
 
 		public RobotFactory identity(RobotType type) {
 
+//			if (type == RobotType.R2D2) {
+//				Random rnd = new Random();
+//				int serialNumber = (int) (Math.random() * R2D2_UPPERLIMIT) + R2D2_LOWERLIMIT;
+//				Collection<Android> r2d2 = Android.getR2D2();
+//				int random = R2D2_LOWERLIMIT + rnd.nextInt(R2D2_UPPERLIMIT - R2D2_LOWERLIMIT + 1 - r2d2.size());
+//				for (Android x : r2d2) {
+//					int ex = x.getId();
+//					if (random < ex) {
+//						break;
+//					}
+//					random++;
+//				}
+//
+//			} else {
+//				Random rnd = new Random();
+//				int serialNumber = (int) (Math.random() * C3PO_UPPERLIMIT) + C3PO_LOWERLIMIT;
+//				Collection<Android> c3pO = Android.getC3PO();
+//				int random = C3PO_LOWERLIMIT + rnd.nextInt(C3PO_UPPERLIMIT - C3PO_LOWERLIMIT + 1 - c3pO.size());
+//				for (Android x : c3pO) {
+//					int ex = x.getId();
+//					if (random < ex) {
+//						break;
+//					}
+//					random++;
+//				}
+//
+//			}
+
+			int upperLimit;
+			int lowerLimit;
+			Collection<Integer> serialNumbers;
+
 			if (type == RobotType.R2D2) {
-				Random rnd = new Random();
-				int serialNumber = (int) (Math.random() * R2D2_UPPERLIMIT) + R2D2_LOWERLIMIT;
-				Collection<Android> r2d2 = Android.getR2D2();
-				int random = R2D2_LOWERLIMIT + rnd.nextInt(R2D2_UPPERLIMIT - R2D2_LOWERLIMIT + 1 - r2d2.size());
-				for (Android x : r2d2) {
-					int ex = x.getId();
-					if (random < ex) {
-						break;
-					}
-					random++;
-				}
-
+				upperLimit = R2D2_UPPERLIMIT;
+				lowerLimit = R2D2_LOWERLIMIT;
+				serialNumbers = Android.getR2D2().stream().map(a -> a.getId()).collect(Collectors.toList());
 			} else {
-				Random rnd = new Random();
-				int serialNumber = (int) (Math.random() * C3PO_UPPERLIMIT) + C3PO_LOWERLIMIT;
-				Collection<Android> c3pO = Android.getC3PO();
-				int random = C3PO_LOWERLIMIT + rnd.nextInt(C3PO_UPPERLIMIT - C3PO_LOWERLIMIT + 1 - c3pO.size());
-				for (Android x : c3pO) {
-					int ex = x.getId();
-					if (random < ex) {
-						break;
-					}
-					random++;
-				}
-
+				upperLimit = C3PO_UPPERLIMIT;
+				lowerLimit = C3PO_LOWERLIMIT;
+				serialNumbers = Android.getC3PO().stream().map(a -> a.getId()).collect(Collectors.toList());
 			}
+			int serialNo = (int) (Math.random() * upperLimit + lowerLimit);
+			int startingPoint = serialNo;
+			while (isAlreadyUsed(serialNo, upperLimit, lowerLimit, serialNumbers) && serialNo < upperLimit) {
+				serialNo++;
+			}
+			if (serialNo >= upperLimit) {
+				// a valid (unused) serial number has to be somewhere below the received random number
+				serialNo = startingPoint - 1;
+				while (isAlreadyUsed(serialNo, upperLimit, lowerLimit, serialNumbers)) {
+					serialNo--;
+				}
+			}
+			this.id = serialNo;
+			
+			return this;
+		}
+		
+		private void checkIfRanOutOfIds(RobotType rt) throws RobotIdOutOfBoundsException {
+			Collection<Android> robots;
+			if (rt == RobotType.C3PO)
+				robots = Android.getC3PO();
+			else
+				robots = Android.getR2D2();
+			//TODO stop robot construction if true;
+			if (robots.stream().filter(r -> r != null).count() > 10000)
+				throw new RobotIdOutOfBoundsException("We ran out of allowed serial numbers for the type " + type, this.name);
+		}
 
-			return null;
+		private boolean isAlreadyUsed(int id, int upperLimit, int lowerLimit, Collection<Integer> serialNumbers) {
+			for (int i : serialNumbers) {
+				if (i == id)
+					return true;
+			}
+			return false;
 		}
 
 		public Android makeRobot() {
@@ -96,7 +149,7 @@ public class Android {
 
 	}
 
-	protected Enum getRobotType() {
+	protected RobotType getRobotType() {
 		return this.type;
 	}
 
