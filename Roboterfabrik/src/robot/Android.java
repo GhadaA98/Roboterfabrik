@@ -1,14 +1,13 @@
-package Robot;
+package robot;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 public class Android {
+	
 	protected static TreeMap<RobotType, Android> robots = new TreeMap<RobotType, Android>();
 	protected int id;
 	protected boolean state = false;

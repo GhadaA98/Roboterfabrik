@@ -1,6 +1,6 @@
-package Domain;
+package domain;
 
-import Infrastructure.RobotException;
+import infrastructure.RobotException;
 
 /**
  * Das Interface repräsentiert einen einfachen Roboter mit seinen Funktionen.

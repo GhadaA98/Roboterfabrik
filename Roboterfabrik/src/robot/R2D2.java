@@ -1,8 +1,10 @@
-package Robot;
+package robot;
 
-import Domain.Robot;
-import Infrastructure.RobotException;
-import Robot.Android.RobotFactory;
+import domain.Robot;
+import infrastructure.RobotException;
+import infrastructure.RobotIllegalStateException;
+import infrastructure.RobotMagicValueException;
+
 /*
 Während R2D2 Arrays immer aufsteigend sortiert und
 bei der Umwandlung in ein Array
@@ -14,14 +16,15 @@ für die Rückgabe soll in einer privaten
 Methode der RoboterBasisklasse mit 
 Hilfe eines Streams und Lambda-Ausdrücken erfolgen.
  */
-	/*
+/*
 Die Seriennummern der R2D2-
 Modelle bewegen sich im Bereich von 0–9999
-	 */
-public class R2D2 extends Android implements Robot{
-protected final String name;
-	
-	
+ */
+public class R2D2 extends Android implements Robot {
+
+	protected final String name;
+	private static RobotException lastException;
+
 	protected R2D2(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.type = prototype.type;
@@ -51,20 +54,24 @@ protected final String name;
 
 	@Override
 	public RobotException getLastException() {
-		return RobotException.lastException();
+		return lastException;
 	}
 
 	@Override
 	public String speak(int[] numbers) throws RobotException {
+		if (!isPowerOn()) {
+			RobotIllegalStateException rise = new RobotIllegalStateException("Robot is turned off", name);
+			lastException = rise;
+			throw rise;
+		}
 		StringBuilder sb = new StringBuilder();
 
 		for (int i = 0; i < numbers.length; i++) {
-			//Throw Exception
-			if(numbers[i] == 42)
-			{
-				RobotException x =  new RobotException("Magic number Value");
-				RobotException.setLastException(x);
-				throw new RobotException(x);
+			// Throw Exception
+			if (numbers[i] == 42) {
+				RobotMagicValueException rmve = new RobotMagicValueException("Magic number Value", name);
+				lastException = rmve;
+				throw rmve;
 			}
 			if (i == numbers.length - 1) {
 				sb.append(numbers[i]);
@@ -78,34 +85,37 @@ protected final String name;
 
 	@Override
 	public int[] think(int[] numbers) throws RobotException {
+		if (!isPowerOn()) {
+			RobotIllegalStateException rise = new RobotIllegalStateException("Robot is turned off", name);
+			lastException = rise;
+			throw rise;
+		}
 		// SelectionSort
 		int min;
 		int pos;
-		for(int i=0; i < numbers.length; i++) {
-			//Throw Exception
-			if(numbers[i] == 42)
-			{
-				RobotException x =  new RobotException("Magic number Value");
-				RobotException.setLastException(x);
-				throw new RobotException(x);
+		for (int i = 0; i < numbers.length; i++) {
+			// Throw Exception
+			if (numbers[i] == 42) {
+				RobotMagicValueException rmve = new RobotMagicValueException("Magic number Value", name);
+				lastException = rmve;
+				throw rmve;
 			}
-			min=numbers[0];
+			min = numbers[0];
 			pos = 0;
-			for(int j = i; j < numbers.length; j++) {
-				if(numbers[j] < min) {
+			for (int j = i; j < numbers.length; j++) {
+				if (numbers[j] < min) {
 					min = numbers[j];
-					pos =j;
+					pos = j;
 				}
 			}
-			
+
 			int temp = numbers[i];
 			numbers[i] = numbers[pos];
 			numbers[pos] = temp;
-			
+
 		}
 
 		return numbers;
 	}
 
-	
 }
