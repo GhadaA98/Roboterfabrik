@@ -1,5 +1,6 @@
 package robot;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Random;
@@ -10,7 +11,7 @@ import infrastructure.RobotIdOutOfBoundsException;
 
 public class Android {
 
-	protected static TreeMap<RobotType, Android> robots = new TreeMap<RobotType, Android>();
+	protected static ArrayList<Android> robots = new ArrayList<>();
 	protected int id;
 	protected boolean state = false;
 	protected RobotType type;
@@ -41,7 +42,7 @@ public class Android {
 		// No Magic Numbers
 		private final int R2D2_UPPERLIMIT = 10000;
 		private final int R2D2_LOWERLIMIT = 0;
-		private final int C3PO_UPPERLIMIT = 200000;
+		private final int C3PO_UPPERLIMIT = 20000;
 		private final int C3PO_LOWERLIMIT = 10000;
 
 		public RobotFactory(String name) {
@@ -103,7 +104,7 @@ public class Android {
 				lowerLimit = C3PO_LOWERLIMIT;
 				serialNumbers = Android.getC3PO().stream().map(a -> a.getId()).collect(Collectors.toList());
 			}
-			int serialNo = (int) (Math.random() * upperLimit + lowerLimit);
+			int serialNo = (int) (Math.random() * 10000 + lowerLimit);
 			int startingPoint = serialNo;
 			while (isAlreadyUsed(serialNo, upperLimit, lowerLimit, serialNumbers) && serialNo < upperLimit) {
 				serialNo++;
@@ -126,8 +127,7 @@ public class Android {
 				robots = Android.getC3PO();
 			else
 				robots = Android.getR2D2();
-			//TODO stop robot construction if true;
-			if (robots.stream().filter(r -> r != null).count() > 10000)
+			if (robots.stream().filter(r -> r != null).count() == 10000)
 				throw new RobotIdOutOfBoundsException("We ran out of allowed serial numbers for the type " + type, this.name);
 		}
 
@@ -140,10 +140,16 @@ public class Android {
 		}
 
 		public Android makeRobot() {
-			if (type == RobotType.C3PO)
-				return new C3PO(this);
-			else
-				return new R2D2(this);
+			Android andy;
+			if (type == RobotType.C3PO) {
+				andy = new C3PO(this);
+				robots.add(andy);
+				return andy;
+			} else {
+				andy = new R2D2(this);
+				robots.add(andy);
+				return andy;
+			}
 
 		}
 
@@ -154,12 +160,12 @@ public class Android {
 	}
 
 	protected static Collection<Android> getC3PO() {
-		return robots.values().stream().filter(robot -> robot.getRobotType() == RobotType.C3PO)
+		return robots.stream().filter(robot -> robot.getRobotType() == RobotType.C3PO)
 				.collect(Collectors.toList());
 	}
 
 	protected static Collection<Android> getR2D2() {
-		return robots.values().stream().filter(robot -> RobotType.R2D2 == robot.getRobotType())
+		return robots.stream().filter(robot -> RobotType.R2D2 == robot.getRobotType())
 				.collect(Collectors.toList());
 	}
 }

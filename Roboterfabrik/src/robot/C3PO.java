@@ -13,7 +13,7 @@ public class C3PO extends Android implements Robot {
 	protected C3PO(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.type = prototype.type;
-		super.id = prototype.id;
+		id = prototype.id;
 	}
 
 	/*
@@ -59,6 +59,8 @@ public class C3PO extends Android implements Robot {
 			lastException = rise;
 			throw rise;
 		}
+		if (numbers == null)
+			return "";
 		StringBuilder sb = new StringBuilder();
 
 		for (int i = 0; i < numbers.length; i++) {
@@ -85,6 +87,8 @@ public class C3PO extends Android implements Robot {
 			lastException = rise;
 			throw rise;
 		}
+		if (numbers == null)
+			return null;
 		// Insertionsort
 
 		for (int i = 0; i < numbers.length; i++) {
