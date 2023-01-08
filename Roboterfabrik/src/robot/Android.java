@@ -7,16 +7,12 @@ import java.util.stream.Collectors;
 
 import infrastructure.RobotIdOutOfBoundsException;
 
-public class Android {
+public abstract class Android {
 
 	protected static ArrayList<Android> robots = new ArrayList<>();
 	protected int id;
-	protected boolean state = false;
+	protected boolean state;
 	protected RobotType type;
-
-	protected Android() {
-		
-	}
 
 	public int getId() {
 		return id;
@@ -28,6 +24,7 @@ public class Android {
 	}
 
 	public static class RobotFactory {
+		
 		protected final String name;
 		protected RobotType type;
 		protected int id;
@@ -40,7 +37,6 @@ public class Android {
 
 		public RobotFactory(String name) {
 			this.name = name;
-
 		}
 
 		public RobotFactory setType(String type) throws RobotIdOutOfBoundsException {
@@ -74,8 +70,8 @@ public class Android {
 				serialNo++;
 			}
 			if (serialNo >= upperLimit) {
-				// a valid (unused) serial number has to be somewhere below the received random
-				// number
+				// a valid (unused) serial number has to be somewhere below the generated random
+				// number, as the case of 'no valid numbers left' is checked beforehand in setType()
 				serialNo = startingPoint - 1;
 				while (isAlreadyUsed(serialNo, upperLimit, lowerLimit, serialNumbers)) {
 					serialNo--;
@@ -131,5 +127,9 @@ public class Android {
 
 	protected static Collection<Android> getR2D2() {
 		return robots.stream().filter(robot -> RobotType.R2D2 == robot.getRobotType()).collect(Collectors.toList());
+	}
+	
+	public static void clearRobotData() {
+		robots = new ArrayList<>();
 	}
 }
