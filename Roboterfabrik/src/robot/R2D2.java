@@ -5,21 +5,6 @@ import infrastructure.RobotException;
 import infrastructure.RobotIllegalStateException;
 import infrastructure.RobotMagicValueException;
 
-/*
-Während R2D2 Arrays immer aufsteigend sortiert und
-bei der Umwandlung in ein Array
-den Inhalt durch Kommas trennt (z.B. 1, 2, 3, 4, 5, 6),
-R2D2 soll für die Sortierung der Daten
-einen selbst implementierten SelectionSort-Algorithmus verwenden,
-Die Zusammenstellung des Strings 
-für die Rückgabe soll in einer privaten
-Methode der RoboterBasisklasse mit 
-Hilfe eines Streams und Lambda-Ausdrücken erfolgen.
- */
-/*
-Die Seriennummern der R2D2-
-Modelle bewegen sich im Bereich von 0–9999
- */
 public class R2D2 extends Android implements Robot {
 
 	protected final String name;
@@ -33,13 +18,11 @@ public class R2D2 extends Android implements Robot {
 
 	@Override
 	public int getId() {
-		// TODO Auto-generated method stub
 		return super.id;
 	}
 
 	@Override
 	public String getName() {
-		// TODO Auto-generated method stub
 		return this.name;
 	}
 
@@ -65,6 +48,8 @@ public class R2D2 extends Android implements Robot {
 			lastException = rise;
 			throw rise;
 		}
+		if (numbers == null)
+			return "";
 		StringBuilder sb = new StringBuilder();
 
 		for (int i = 0; i < numbers.length; i++) {
@@ -77,7 +62,7 @@ public class R2D2 extends Android implements Robot {
 			if (i == numbers.length - 1) {
 				sb.append(numbers[i]);
 			} else {
-				sb.append(numbers[i] + ",");
+				sb.append(numbers[i] + ", ");
 			}
 		}
 
@@ -91,6 +76,8 @@ public class R2D2 extends Android implements Robot {
 			lastException = rise;
 			throw rise;
 		}
+		if (numbers == null)
+			return null;
 		// SelectionSort
 		int min;
 		int pos;

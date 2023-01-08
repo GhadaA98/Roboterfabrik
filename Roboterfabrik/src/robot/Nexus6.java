@@ -1,5 +1,5 @@
 package robot;
-//This code was provided from GeeksforGeeks!!!!
+
 
 import domain.Robot;
 import infrastructure.RobotException;
@@ -9,18 +9,12 @@ public class Nexus6 extends Android implements Robot {
 
 	protected final String name = "Pris";
 	private RobotException lastException;
-	// Static variable single_instance of type Singleton
 	private static Nexus6 singleInstance = null;
 
-	// Constructor of this class
-	// Here private constructor is used to
-	// restricted to this class itself
-	protected Nexus6() {
+	private Nexus6() {
 		super.id = 19281982;
 	}
 
-	// Method
-	// Static method to create instance of Singleton class
 	public static Nexus6 getInstance() {
 		// To ensure only one instance is created
 		if (singleInstance == null) {

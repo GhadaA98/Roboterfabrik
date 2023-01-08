@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import infrastructure.RobotException;
-import infrastructure.RobotIdOutOfBoundsException;
 import infrastructure.RobotIllegalStateException;
 import infrastructure.RobotMagicValueException;
 import robot.Android.RobotFactory;
