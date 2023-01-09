@@ -1,5 +1,11 @@
 package infrastructure;
 
+/**
+ * @see domain.RobotInstructions
+ * @author Shahed Ahmad
+ *
+ */
+
 @SuppressWarnings("serial")
 public class RobotIllegalStateException extends RobotException {
 

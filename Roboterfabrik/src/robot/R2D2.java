@@ -9,37 +9,66 @@ public class R2D2 extends Android implements Robot {
 
 	protected final String name;
 	private static RobotException lastException;
+	
+	/**
+	 * 
+	 * @param prototype Instance of type RobotFactory which holds every field of the R2D2 instance in construction
+	 */
 
 	protected R2D2(RobotFactory prototype) {
 		this.name = prototype.name;
 		this.type = prototype.type;
 		super.id = prototype.id;
 	}
+	
+	/**
+	 * @see domain.RobotControl#getId()
+	 */
 
 	@Override
 	public int getId() {
 		return super.id;
 	}
+	
+	/**
+	 * @see domain.RobotControl#getName()
+	 */
 
 	@Override
 	public String getName() {
 		return this.name;
 	}
+	
+	/**
+	 * @see domain.RobotControl#triggerPowerSwitch()
+	 */
 
 	@Override
 	public void triggerPowerSwitch() {
 		super.state ^= true;
 	}
+	
+	/**
+	 * @see domain.RobotControl#isPowerOn()
+	 */
 
 	@Override
 	public boolean isPowerOn() {
 		return super.state == true;
 	}
+	
+	/**
+	 * @see domain.RobotControl#getLastException()
+	 */
 
 	@Override
 	public RobotException getLastException() {
 		return lastException;
 	}
+
+	/**
+	 * @see domain.RobotInstructions#speak(int[])
+	 */
 
 	@Override
 	public String speak(int[] numbers) throws RobotException {
@@ -69,6 +98,10 @@ public class R2D2 extends Android implements Robot {
 		return sb.toString();
 	}
 
+	/**
+	 * @see domain.RobotInstructions#think(int[])
+	 */
+	
 	@Override
 	public int[] think(int[] numbers) throws RobotException {
 		if (!isPowerOn()) {

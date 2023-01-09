@@ -22,31 +22,55 @@ public class Nexus6 extends Android implements Robot {
 		}
 		return singleInstance;
 	}
+	
+	/**
+	 * @see domain.RobotControl#getId()
+	 */
 
 	@Override
 	public int getId() {
 		return super.id;
 	}
+	
+	/**
+	 * @see domain.RobotControl#getName()
+	 */
 
 	@Override
 	public String getName() {
 		return this.name;
 	}
+	
+	/**
+	 * @see domain.RobotControl#triggerPowerSwitch()
+	 */
 
 	@Override
 	public void triggerPowerSwitch() {
 
 	}
+	
+	/**
+	 * @see domain.RobotControl#isPowerOn()
+	 */
 
 	@Override
 	public boolean isPowerOn() {
 		return super.state == true;
 	}
+	
+	/**
+	 * @see domain.RobotControl#getLastException()
+	 */
 
 	@Override
 	public RobotException getLastException() {
 		return lastException;
 	}
+	
+	/**
+	 * @see domain.RobotInstructions#speak(int[])
+	 */
 
 	@Override
 	public String speak(int[] zahlen) throws RobotException {
@@ -55,6 +79,10 @@ public class Nexus6 extends Android implements Robot {
 		lastException = rise;
 		throw rise;
 	}
+	
+	/**
+	 * @see domain.RobotInstructions#think(int[])
+	 */
 
 	@Override
 	public int[] think(int[] zahlen) throws RobotException {

@@ -1,10 +1,16 @@
 package infrastructure;
 
+/**
+ * The base class for the two Exceptions defined in @see domain.RobotInstructions.
+ * @author Shahed Ahmad
+ *
+ */
+
 @SuppressWarnings("serial")
 public class RobotException extends Exception {
-	// Exceptions
-	// 1. Throw Exception when number is not met with the Limitation rules
-	// R2D2 0–9999, die der C3PO-Modelle von 10000–19999.
+	/**
+	 * The name of the robot that invoked the Exception.
+	 */
 	private String robotName;
 
 	public String getRobotName() {

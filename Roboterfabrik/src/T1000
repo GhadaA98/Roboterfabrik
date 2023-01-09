@@ -1,0 +1,8 @@
+Wir müssten eine Klasse T1000 mit den Robot-Interface Methoden anlegen.
+Der Roboter kann ebenfalls von der Basis-Klasse Android von R2D2 und C3PO erben.
+Es muss ein RobotType Enum für die (Android.)RobotFactory angelegt werden. Dabei müsste auch 
+die Methode findValues() in RobotType angepasst werden. In der inneren statischen Klasse
+Android.RobotFactory müssten die Methoden identity(), checkIfRanOutOfIds() und makeRobot() um else
+Cases für den neuen Roboter Typ erweitert werden. Dafür müssten auch noch Konstanten für die Grenzen
+der Seriennummern von T1000 und eine statische Methode für das Abrufen aller Instanzen des Typs T1000
+angelegt werden.
