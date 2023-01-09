@@ -10,12 +10,17 @@ public class RobotFactory {
 
 	private RobotFactory bs;
 	Scanner sc = new Scanner(System.in);
-
+	/**
+     * initiates the UI and calls the main Menu method
+     * @param Object of the UI
+     */
 	public RobotFactory(RobotFactory bs) {
 		this.bs = bs;
 		mainMenu();
 	}
-
+	/**
+     * User Interface that user interacts with
+     */
 	private void mainMenu() {
 		System.out.println("Welcome to the Android Robot factory");
 
@@ -46,7 +51,9 @@ public class RobotFactory {
 		}
 
 	} // main menu
-
+	/**
+     * Creates a robot.
+     */
 	public void addRobot() {
 
 		System.out.println("What would you like to name the robot, sir? ");
