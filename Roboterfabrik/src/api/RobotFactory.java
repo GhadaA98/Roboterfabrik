@@ -5,6 +5,7 @@ import java.util.Scanner;
 import infrastructure.RobotException;
 import infrastructure.RobotIdOutOfBoundsException;
 import robot.Android;
+import robot.RobotType;
 
 public class RobotFactory {
 
@@ -62,7 +63,7 @@ public class RobotFactory {
 		String robotType = sc.nextLine();
 
 		try {
-			Android swb = new Android.RobotFactory(robotName).setType(robotType).makeRobot();
+			Android swb = new Android.RobotFactory(robotName).setType(robotType).identity(RobotType.findValues(robotType)).makeRobot();
 		} catch (RobotIdOutOfBoundsException e) {
 			System.err.println("Your robot " + e.getRobotName() + " could not be made: " + e.getMessage());
 		}
